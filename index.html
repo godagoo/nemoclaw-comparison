@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw vs NemoClaw vs GoBot — The Real Comparison</title>
+
+  <!-- Google Fonts - Autonomee Style -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Reveal.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/monokai.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+/*
+ * Autonomee.ai Presentation Theme
+ * Editorial, minimal, serif headlines
+ * For use with Reveal.js 4.5+
+ */
+
+/* ===== CSS VARIABLES - AUTONOMEE PALETTE ===== */
+:root {
+  /* Backgrounds */
+  --bg-dark: #0a0a0a;
+  --bg-card: #111111;
+  --bg-card-hover: #1a1a1a;
+
+  /* Accent - Muted Steel Blue */
+  --accent: #7b8fa8;
+  --accent-light: #9bb0c9;
+  --accent-glow: rgba(123, 143, 168, 0.15);
+
+  /* Semantic Colors - Muted */
+  --success: #7b9a7b;
+  --warning: #c9a85b;
+  --error: #c97b7b;
+
+  /* Text Colors */
+  --text-primary: #f5f4f0;
+  --text-secondary: #a8a8a8;
+  --text-muted: #666666;
+
+  /* Borders */
+  --border: #2a2a2a;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 40px;
+  --spacing-xl: 60px;
+
+  /* Brand colors for the three tools */
+  --openclaw-color: #e87040;
+  --nemoclaw-color: #76b900;
+  --gobot-color: #7b8fa8;
+}
+
+/* ===== BASE STYLES ===== */
+html, body {
+  background: var(--bg-dark) !important;
+  color: var(--text-primary);
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.reveal-viewport {
+  background: var(--bg-dark) !important;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px) !important;
+  background-size: 60px 60px !important;
+}
+
+.reveal {
+  background: var(--bg-dark);
+  font-family: var(--font-sans);
+  font-size: 22px;
+  color: var(--text-primary);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  padding: 0;
+  background: var(--bg-dark);
+}
+
+/* ===== SLIDE BASE ===== */
+.slide {
+  height: 100%;
+  width: 100%;
+  padding: var(--spacing-xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+  position: relative;
+}
+
+.slide > * {
+  position: relative;
+  z-index: 1;
+}
+
+.slide--center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.slide--section {
+  background: transparent;
+}
+
+.slide--section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== HEADER BAR ===== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.header__logo {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.02em;
+}
+
+.header__logo svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+}
+
+.header__nav {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.header__cta {
+  background: transparent;
+  border: 1px solid var(--text-primary);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+/* ===== TYPOGRAPHY ===== */
+.kicker {
+  font-size: 0.7rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kicker::after {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+h1, .h1 {
+  font-family: var(--font-serif);
+  font-size: 3.5rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--text-primary);
+}
+
+h2, .h2 {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 var(--spacing-md) 0;
+}
+
+h3, .h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+h4, .h4 {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 var(--spacing-xs) 0;
+  letter-spacing: 0.02em;
+}
+
+.lead {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.highlight, .accent-text {
+  color: var(--accent);
+}
+
+/* ===== CODE ===== */
+code, .code {
+  font-family: var(--font-mono);
+  background: rgba(123, 143, 168, 0.1);
+  padding: 2px 8px;
+  font-size: 0.85em;
+  color: var(--accent-light);
+  border: 1px solid var(--border);
+}
+
+pre {
+  background: #0d0d0d;
+  border: 1px solid var(--border);
+  padding: var(--spacing-md);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  line-height: 1.6;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  border: none;
+  color: var(--text-secondary);
+}
+
+/* ===== LAYOUT ===== */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  align-items: center;
+  flex: 1;
+}
+
+.split--60-40 {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.split--40-60 {
+  grid-template-columns: 1fr 1.5fr;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-md);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: var(--spacing-md);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background: var(--bg-card);
+  border-color: var(--accent);
+}
+
+.card--featured, .card--glow {
+  border-color: var(--accent);
+}
+
+.card__icon {
+  width: 36px;
+  height: 36px;
+  margin-bottom: var(--spacing-sm);
+  color: var(--accent);
+}
+
+.card__icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+}
+
+.card__title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: var(--spacing-xs);
+}
+
+.card__text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ===== METRICS ===== */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.metric {
+  text-align: center;
+  padding: var(--spacing-md);
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.metric:hover {
+  border-color: var(--accent);
+}
+
+.metric__value {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: var(--spacing-xs);
+}
+
+.metric__label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* ===== LISTS ===== */
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.list li {
+  padding: 10px 0;
+  padding-left: var(--spacing-lg);
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.list li:last-child {
+  border-bottom: none;
+}
+
+.list li::before {
+  content: '\2014';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.list--check li::before {
+  content: '\2713';
+  color: var(--success);
+}
+
+.list--x li::before {
+  content: '\2717';
+  color: var(--error);
+}
+
+/* ===== BADGES ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.badge--success {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.badge--warning {
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+.badge--danger {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 28px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--text-primary);
+  background: transparent;
+  color: var(--text-primary);
+}
+
+/* ===== CONTACT/CTA ===== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+  margin-top: var(--spacing-lg);
+}
+
+.contact-item {
+  text-align: center;
+}
+
+.contact-item__label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--spacing-xs);
+}
+
+.contact-item__value {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* ===== REVEAL.JS OVERRIDES ===== */
+.reveal .controls {
+  color: var(--accent);
+}
+
+.reveal .progress {
+  background: var(--border);
+  height: 2px;
+}
+
+.reveal .progress span {
+  background: var(--accent);
+}
+
+.reveal .slide-number {
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  right: 20px;
+  bottom: 20px;
+}
+
+.reveal .slides section .fragment {
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+.reveal .slides section .fragment.visible {
+  opacity: 1;
+}
+
+.reveal .slides section .fragment.fade-up {
+  transform: translateY(20px);
+}
+
+.reveal .slides section .fragment.fade-up.visible {
+  transform: translateY(0);
+}
+
+/* ===== CUSTOM: ARCHITECTURE DIAGRAMS ===== */
+.arch-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.arch-flow .level {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-flow .level-indent {
+  padding-left: 24px;
+}
+
+.arch-flow .level-indent-2 {
+  padding-left: 48px;
+}
+
+.arch-flow .arrow {
+  color: var(--text-muted);
+}
+
+.arch-flow .node {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.arch-flow .node--accent {
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+
+.arch-flow .node--warn {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.arch-flow .node--danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.arch-flow .node--success {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* ===== CUSTOM: COMPARISON TABLE ===== */
+.comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.comp-table th {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--accent);
+}
+
+.comp-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+.comp-table tr:last-child td {
+  border-bottom: none;
+}
+
+.comp-table .label-col {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.72rem;
+  width: 120px;
+}
+
+.comp-table .col-openclaw { color: var(--openclaw-color); }
+.comp-table .col-nemoclaw { color: var(--nemoclaw-color); }
+.comp-table .col-gobot { color: var(--gobot-color); }
+
+/* ===== CUSTOM: COST BAR ===== */
+.cost-bar-container {
+  margin: 6px 0;
+}
+
+.cost-bar-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cost-bar {
+  height: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.cost-bar-fill {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  color: var(--bg-dark);
+  font-weight: 500;
+}
+
+/* ===== CUSTOM: TIER VISUAL ===== */
+.tier-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 80px 100px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.8rem;
+}
+
+.tier-row:last-child {
+  border-bottom: none;
+}
+
+.tier-name {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.tier-bar {
+  height: 20px;
+  background: var(--accent-glow);
+  border: 1px solid var(--accent);
+  position: relative;
+}
+
+.tier-pct {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.tier-cost {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  text-align: right;
+}
+
+/* ===== CUSTOM: SECURITY STATUS ===== */
+.sec-item {
+  display: grid;
+  grid-template-columns: 200px 120px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  align-items: start;
+}
+
+.sec-item:last-child {
+  border-bottom: none;
+}
+
+.sec-issue {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.sec-status {
+  font-size: 0.7rem;
+}
+
+.sec-detail {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg-dark);
+}
+  </style>
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- ===== SLIDE 1: TITLE ===== -->
+      <section>
+        <div class="slide slide--center slide--section">
+          <p class="kicker" style="justify-content: center;">Autonomee Community Call</p>
+          <h1>OpenClaw vs NemoClaw<br>vs <span class="accent-text">GoBot</span></h1>
+          <p class="lead" style="margin: 0 auto; text-align: center;">
+            The Real Comparison -- Architecture, Security, Costs
+          </p>
+          <div style="margin-top: 40px; display: flex; gap: 24px; justify-content: center;">
+            <span class="badge">Goda Go</span>
+            <span class="badge">March 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 2: WHAT'S HAPPENING ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">01 // Context</span>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">March 2026</p>
+              <h2>What's Happening<br>in AI Agents</h2>
+              <p class="lead">The AI agent landscape just shifted. Here's what you need to know.</p>
+            </div>
+            <div>
+              <ul class="list">
+                <li class="fragment fade-up">
+                  <strong>GTC 2026:</strong> NVIDIA enters AI agents with NemoClaw<br>
+                  <span class="muted">Jensen Huang keynote, March 16</span>
+                </li>
+                <li class="fragment fade-up">
+                  <strong>OpenClaw:</strong> 247K GitHub stars in 5 months<br>
+                  <span class="muted">Fastest-growing open source AI project</span>
+                </li>
+                <li class="fragment fade-up">
+                  <strong>The question:</strong> Which AI agent approach is right for YOU?<br>
+                  <span class="muted">Flexibility vs security vs quality</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 3: WHAT IS OPENCLAW ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">02 // OpenClaw</span>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">The Phenomenon</p>
+              <h2 style="color: var(--openclaw-color);">OpenClaw</h2>
+              <p class="lead">General-purpose autonomous AI agent. The one everyone's talking about.</p>
+            </div>
+            <div>
+              <div class="metrics" style="margin-bottom: 24px;">
+                <div class="metric fragment fade-up">
+                  <div class="metric__value" style="color: var(--openclaw-color);">247K</div>
+                  <div class="metric__label">GitHub Stars</div>
+                </div>
+                <div class="metric fragment fade-up">
+                  <div class="metric__value" style="color: var(--openclaw-color);">5,400+</div>
+                  <div class="metric__label">Community Skills</div>
+                </div>
+              </div>
+              <ul class="list">
+                <li class="fragment fade-up">Any LLM provider (Claude, GPT, Ollama, etc.)</li>
+                <li class="fragment fade-up">Any OS -- Telegram, WhatsApp, Discord, Signal</li>
+                <li class="fragment fade-up">MIT license, created by Peter Steinberger (now at OpenAI)</li>
+                <li class="fragment fade-up">Originally "Clawdbot" -- renamed twice</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 4: WHAT IS NEMOCLAW ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">03 // NemoClaw</span>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">NVIDIA's Answer</p>
+              <h2 style="color: var(--nemoclaw-color);">NemoClaw</h2>
+              <p class="lead">NVIDIA's security wrapper around OpenClaw. Not a standalone agent.</p>
+            </div>
+            <div>
+              <div class="metrics" style="margin-bottom: 24px;">
+                <div class="metric fragment fade-up">
+                  <div class="metric__value" style="color: var(--nemoclaw-color);">2,600+</div>
+                  <div class="metric__label">Stars in 2 Days</div>
+                </div>
+                <div class="metric fragment fade-up">
+                  <div class="metric__value" style="color: var(--nemoclaw-color);">Alpha</div>
+                  <div class="metric__label">Maturity</div>
+                </div>
+              </div>
+              <ul class="list">
+                <li class="fragment fade-up">Sandboxing, policy enforcement, inference routing</li>
+                <li class="fragment fade-up">Nemotron models -- 10-15x cheaper than Claude per token</li>
+                <li class="fragment fade-up"><strong style="color: var(--warning);">Ubuntu-only</strong> -- no Mac, no Windows</li>
+                <li class="fragment fade-up"><strong style="color: var(--warning);">Requires OpenClaw</strong> underneath -- not standalone</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 5: WHAT IS GOBOT ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">04 // GoBot</span>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">AI Second Brain</p>
+              <h2 style="color: var(--gobot-color);">GoBot</h2>
+              <p class="lead">Your personal AI that knows everything about you. Powered by Claude Code.</p>
+            </div>
+            <div>
+              <div class="metrics" style="margin-bottom: 24px;">
+                <div class="metric fragment fade-up">
+                  <div class="metric__value">25+</div>
+                  <div class="metric__label">Features</div>
+                </div>
+                <div class="metric fragment fade-up">
+                  <div class="metric__value">1yr</div>
+                  <div class="metric__label">Mature & Stable</div>
+                </div>
+              </div>
+              <ul class="list">
+                <li class="fragment fade-up">Hybrid: Any OS + VPS (always on, 24/7)</li>
+                <li class="fragment fade-up">Tiered routing: Haiku &rarr; Sonnet &rarr; Opus</li>
+                <li class="fragment fade-up">Claude + any model on VPS, local models for privacy</li>
+                <li class="fragment fade-up">Enterprise-grade security by design</li>
+                <li class="fragment fade-up"><strong>YOUR infrastructure, YOUR data</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 6: WHO IT'S FOR ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">05 // Audience</span>
+          </div>
+          <div class="content">
+            <h2>Who Is Each One For?</h2>
+            <div class="grid-3" style="margin-top: 24px; flex: 1;">
+              <div class="card fragment fade-up">
+                <h4 class="card__title" style="color: var(--openclaw-color);">OpenClaw</h4>
+                <p class="muted" style="margin-bottom: 12px; font-size: 0.75rem;">The Tinkerer's Choice</p>
+                <ul class="list">
+                  <li>Developers who customize everything</li>
+                  <li>Multiple LLM providers</li>
+                  <li>Comfortable with DIY security</li>
+                  <li>Huge plugin ecosystem</li>
+                  <li>Budget-first, flexibility-first</li>
+                </ul>
+              </div>
+              <div class="card fragment fade-up">
+                <h4 class="card__title" style="color: var(--nemoclaw-color);">NemoClaw</h4>
+                <p class="muted" style="margin-bottom: 12px; font-size: 0.75rem;">The Enterprise Play</p>
+                <ul class="list">
+                  <li>Enterprises needing compliance</li>
+                  <li>Linux infra + DevOps teams</li>
+                  <li>Cheapest inference (Nemotron)</li>
+                  <li>Air-gapped / local inference</li>
+                  <li style="color: var(--warning);">NOT for individuals</li>
+                </ul>
+              </div>
+              <div class="card card--glow fragment fade-up">
+                <span class="badge" style="margin-bottom: 12px;">Recommended</span>
+                <h4 class="card__title" style="color: var(--gobot-color);">GoBot</h4>
+                <p class="muted" style="margin-bottom: 12px; font-size: 0.75rem;">The Professional's Choice</p>
+                <ul class="list">
+                  <li>Want it to WORK, not tinker</li>
+                  <li>Security without thinking about it</li>
+                  <li>Best reasoning quality (Opus 4.6)</li>
+                  <li>Creators, entrepreneurs, pros</li>
+                  <li>Set up once, runs 24/7</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 7: ARCHITECTURE SECTION DIVIDER ===== -->
+      <section>
+        <div class="slide slide--center slide--section">
+          <p class="kicker" style="justify-content: center;">06 // Deep Dive</p>
+          <h2>Architecture</h2>
+          <p class="lead muted" style="margin: 0 auto;">How each tool is built -- and why it matters</p>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 8: ARCH - OPENCLAW ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">06a // Architecture</span>
+          </div>
+          <div class="split--40-60 split">
+            <div>
+              <h2 style="color: var(--openclaw-color);">OpenClaw<br>Architecture</h2>
+              <p class="lead" style="font-size: 0.95rem;">Single gateway process. Skills have full system access. No sandboxing by default.</p>
+            </div>
+            <div>
+              <pre style="background: transparent; border-color: var(--openclaw-color); padding: 24px;"><code style="color: var(--text-secondary); font-size: 0.8rem; line-height: 1.8;">User
+  &darr;
+Messaging App  (Telegram / Discord / WhatsApp)
+  &darr;
+Gateway        (localhost:18789)
+  &darr;
+  &boxvr;&boxh; Skills     (5,400+ community plugins)
+  &boxvr;&boxh; Tools      (file, shell, browser, GitHub)
+  &boxvr;&boxh; LLM        (any provider via API key)
+  &boxur;&boxh; Memory     (markdown diary files)</code></pre>
+              <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="badge--danger badge">No Sandboxing</span>
+                <span class="badge--danger badge">Full System Access</span>
+                <span class="badge--warning badge">Unvetted Skills</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 9: ARCH - NEMOCLAW ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">06b // Architecture</span>
+          </div>
+          <div class="split--40-60 split">
+            <div>
+              <h2 style="color: var(--nemoclaw-color);">NemoClaw<br>Architecture</h2>
+              <p class="lead" style="font-size: 0.95rem;">Security wrapper. Sandboxed Docker container with policy enforcement.</p>
+            </div>
+            <div>
+              <pre style="background: transparent; border-color: var(--nemoclaw-color); padding: 24px;"><code style="color: var(--text-secondary); font-size: 0.8rem; line-height: 1.8;">User
+  &darr;
+NemoClaw Plugin    (TypeScript CLI)
+  &darr;
+Blueprint          (Python orchestration)
+  &darr;
+Sandbox            (isolated Docker container)
+  &boxvr;&boxh; OpenClaw Gateway  (runs inside sandbox)
+  &boxvr;&boxh; Policy Engine     (network/inference rules)
+  &boxur;&boxh; Inference Router  (Nemotron or cloud)</code></pre>
+              <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="badge--success badge">Sandboxed</span>
+                <span class="badge--success badge">Policy Controlled</span>
+                <span class="badge--warning badge">Alpha Quality</span>
+                <span class="badge--warning badge">Ubuntu Only</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 10: ARCH - GOBOT (THE POWERFUL ONE) ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge badge--success">06c // Architecture</span>
+          </div>
+          <div class="split--40-60 split">
+            <div>
+              <h2 style="color: var(--gobot-color);">GoBot<br>Hybrid Mode</h2>
+              <p class="lead" style="font-size: 0.95rem;">Smart routing. Best model for each task. Subscription + API hybrid for maximum savings.</p>
+            </div>
+            <div>
+              <pre style="background: transparent; border-color: var(--accent); padding: 24px;"><code style="color: var(--text-secondary); font-size: 0.8rem; line-height: 1.8;">User
+  &darr;
+Telegram
+  &darr;
+VPS Gateway        (always on, 24/7)
+  &darr;
+Model Router       (zero-overhead regex)
+  &boxvr;&boxh; Haiku  ~65%      ($0.003/msg)
+  &boxvr;&boxh; Sonnet ~25%      ($0.15/msg)
+  &boxur;&boxh; Opus   ~10%      ($0.50/msg)
+  &darr;
+Mac awake &rarr; Local Claude Code
+  &boxur;&boxh; Full MCP ecosystem
+Mac asleep &rarr; VPS API + Agent SDK</code></pre>
+              <div style="margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap;">
+                <span class="badge--success badge">Smart Routing</span>
+                <span class="badge--success badge">Budget Controls</span>
+                <span class="badge--success badge">Auto-Failover</span>
+                <span class="badge--success badge">Any OS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 11: SECURITY SECTION DIVIDER ===== -->
+      <section>
+        <div class="slide slide--center slide--section">
+          <p class="kicker" style="justify-content: center;">07 // The Hard Truth</p>
+          <h2>Security</h2>
+          <p class="lead muted" style="margin: 0 auto;">Not all "open source" means "safe"</p>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 12: OPENCLAW SECURITY ISSUES ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge badge--danger">07a // Security</span>
+          </div>
+          <div class="content">
+            <h2 style="color: var(--openclaw-color);">OpenClaw Security<br><span class="muted" style="font-size: 0.7em;">March 2026 -- Ongoing Issues</span></h2>
+            <div style="margin-top: 20px;">
+              <div class="sec-item fragment fade-up">
+                <div class="sec-issue">CVE-2026-25253<br><span class="muted" style="font-size: 0.7rem;">RCE, CVSS 8.8</span></div>
+                <div class="sec-status"><span class="badge--warning badge">Patched</span></div>
+                <div class="sec-detail">Fixed in v2026.1.29, but <strong style="color: var(--error);">10+ new CVEs since</strong>, including critical WebSocket scope escalation (Mar 13)</div>
+              </div>
+              <div class="sec-item fragment fade-up">
+                <div class="sec-issue">Malicious Skills<br><span class="muted" style="font-size: 0.7rem;">~900 of 10,700</span></div>
+                <div class="sec-status"><span class="badge--warning badge">Partial</span></div>
+                <div class="sec-detail">VirusTotal scanning added. <strong style="color: var(--error);">No skill signing yet</strong> (3-6 months out). Prompt injection evasion acknowledged.</div>
+              </div>
+              <div class="sec-item fragment fade-up">
+                <div class="sec-issue">Exposed Instances<br><span class="muted" style="font-size: 0.7rem;">Public internet</span></div>
+                <div class="sec-status"><span class="badge--danger badge">Active</span></div>
+                <div class="sec-detail"><strong style="color: var(--error);">30K+ still exposed</strong>. Default changed to loopback but users bypass it. No password complexity.</div>
+              </div>
+              <div class="sec-item fragment fade-up">
+                <div class="sec-issue">No Sandboxing<br><span class="muted" style="font-size: 0.7rem;">Default: OFF</span></div>
+                <div class="sec-status"><span class="badge--danger badge">Unresolved</span></div>
+                <div class="sec-detail">Key PR to change default was <strong style="color: var(--error);">closed without merging</strong>. Meta banned internal use.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 13: GOBOT SECURITY ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge badge--success">07b // Security</span>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">Secure by Design</p>
+              <h2 style="color: var(--gobot-color);">GoBot Security</h2>
+              <p class="lead" style="font-size: 0.95rem;">No CVEs because no attack surface. Secure by architecture, not by patching.</p>
+              <div style="margin-top: 24px; padding: 16px; border-left: 3px solid var(--accent); background: var(--accent-glow);">
+                <p style="font-family: var(--font-serif); font-style: italic; font-size: 1rem; color: var(--text-primary); margin: 0;">
+                  "Claude Code enterprise-grade proven security."
+                </p>
+              </div>
+            </div>
+            <div>
+              <ul class="list list--check">
+                <li class="fragment fade-up">
+                  <strong>Permission System</strong><br>
+                  <span class="muted">Claude Code asks before destructive actions</span>
+                </li>
+                <li class="fragment fade-up">
+                  <strong>No Skill Marketplace</strong><br>
+                  <span class="muted">25+ curated features -- no supply chain attacks</span>
+                </li>
+                <li class="fragment fade-up">
+                  <strong>Your Infrastructure</strong><br>
+                  <span class="muted">Data never leaves your server or Mac</span>
+                </li>
+                <li class="fragment fade-up">
+                  <strong>Budget Protection</strong><br>
+                  <span class="muted">Daily cap, auto-downgrade, no surprise bills</span>
+                </li>
+                <li class="fragment fade-up">
+                  <strong>Local Models Option</strong><br>
+                  <span class="muted">Full privacy with Ollama -- your choice</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 14: COST SECTION DIVIDER ===== -->
+      <section>
+        <div class="slide slide--center slide--section">
+          <p class="kicker" style="justify-content: center;">08 // Show Me the Money</p>
+          <h2>Cost Comparison</h2>
+          <p class="lead muted" style="margin: 0 auto;">"Free software isn't free when you count your time"</p>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 15: COST TABLE ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">08a // Costs</span>
+          </div>
+          <div class="content">
+            <h2>The Real Numbers</h2>
+            <table class="comp-table" style="margin-top: 20px;">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th class="col-openclaw" style="color: var(--openclaw-color);">OpenClaw</th>
+                  <th class="col-nemoclaw" style="color: var(--nemoclaw-color);">NemoClaw</th>
+                  <th class="col-gobot" style="color: var(--gobot-color);">GoBot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Software</td>
+                  <td>Free (MIT)</td>
+                  <td>Free (Apache 2.0)</td>
+                  <td>$97/mo community</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Inference</td>
+                  <td style="color: var(--warning);">Variable: $15-700/mo</td>
+                  <td>Cheap: $1-50/mo</td>
+                  <td style="color: var(--success);"><strong>Fixed: $100-200/mo</strong> (Max)</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">VPS</td>
+                  <td>$5-96/mo</td>
+                  <td>$7-15/mo</td>
+                  <td>$5/mo</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Security</td>
+                  <td style="color: var(--error);">YOUR time (ongoing)</td>
+                  <td style="color: var(--warning);">Alpha risk</td>
+                  <td style="color: var(--success);">Included</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Cost Model</td>
+                  <td style="color: var(--warning);"><strong>Variable & unpredictable</strong></td>
+                  <td style="color: var(--warning);"><strong>Cheap but variable</strong></td>
+                  <td style="color: var(--success);"><strong>Fixed & predictable</strong></td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Best Model</td>
+                  <td>Depends on API key</td>
+                  <td>Nemotron 120B</td>
+                  <td style="color: var(--success);"><strong>Claude Opus 4.6 (1M ctx)</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 16: GOBOT TIERED ROUTING ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge badge--success">08b // Smart Routing</span>
+          </div>
+          <div class="split">
+            <div>
+              <p class="kicker">GoBot Hybrid Mode</p>
+              <h2>Best Model.<br>Best Price.</h2>
+              <p class="lead" style="font-size: 0.95rem;">Zero-overhead regex routing sends each message to the right model. No API call to decide.</p>
+              <div style="margin-top: 24px;">
+                <div class="metric" style="display: inline-block; text-align: center; padding: 16px 24px;">
+                  <div class="metric__value">$0.09</div>
+                  <div class="metric__label">Avg Cost / Message</div>
+                </div>
+                <p class="muted" style="font-size: 0.75rem; margin-top: 8px;">vs $0.50 if everything went to Opus</p>
+              </div>
+            </div>
+            <div>
+              <div style="margin-bottom: 20px;">
+                <div class="tier-row fragment fade-up">
+                  <div class="tier-name">Haiku</div>
+                  <div class="tier-bar" style="width: 100%; background: var(--accent-glow);"></div>
+                  <div class="tier-pct">~65%</div>
+                  <div class="tier-cost">$0.003</div>
+                </div>
+                <div class="tier-row fragment fade-up">
+                  <div class="tier-name">Sonnet</div>
+                  <div class="tier-bar" style="width: 38%; background: var(--accent-glow);"></div>
+                  <div class="tier-pct">~25%</div>
+                  <div class="tier-cost">$0.15</div>
+                </div>
+                <div class="tier-row fragment fade-up">
+                  <div class="tier-name">Opus</div>
+                  <div class="tier-bar" style="width: 15%; background: var(--accent-glow);"></div>
+                  <div class="tier-pct">~10%</div>
+                  <div class="tier-cost">$0.50</div>
+                </div>
+              </div>
+              <div class="card fragment fade-up" style="margin-top: 16px;">
+                <h4 class="card__title">Hybrid Savings</h4>
+                <ul class="list" style="font-size: 0.8rem;">
+                  <li>Mac awake &rarr; flat subscription (no per-token cost)</li>
+                  <li>Mac asleep &rarr; API only (~35% of day)</li>
+                  <li>Auto-downgrade near budget limit</li>
+                  <li>OpenRouter + Ollama failover</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 17: MODEL QUALITY ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">09 // Quality</span>
+          </div>
+          <div class="content">
+            <h2>Model Quality Matters</h2>
+            <p class="lead" style="margin-bottom: 24px;">Cheap tokens &ne; good results. GoBot routes Opus where it matters.</p>
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th style="color: var(--gobot-color);">Claude Opus 4.6</th>
+                  <th style="color: var(--nemoclaw-color);">Nemotron 120B</th>
+                  <th style="color: var(--text-muted);">GPT-4o</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Code Reasoning</td>
+                  <td style="color: var(--success);"><strong>Best in class</strong></td>
+                  <td>Good</td>
+                  <td>Very good</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Context Window</td>
+                  <td style="color: var(--success);"><strong>1M tokens</strong></td>
+                  <td>131K tokens</td>
+                  <td>128K tokens</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Agentic</td>
+                  <td style="color: var(--success);"><strong>Full (Code + MCP + tools)</strong></td>
+                  <td>Basic (via OpenClaw)</td>
+                  <td>Via API</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Output Cost</td>
+                  <td>$15-25/MTok</td>
+                  <td style="color: var(--success);">$0.80/MTok</td>
+                  <td>$10/MTok</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">With GoBot Routing</td>
+                  <td style="color: var(--success);"><strong>Opus ONLY when needed (10%)</strong></td>
+                  <td colspan="2" class="muted">N/A -- no built-in smart routing</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 18: SETUP & MAINTENANCE ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">10 // Setup</span>
+          </div>
+          <div class="content">
+            <h2>Setup & Maintenance</h2>
+            <table class="comp-table" style="margin-top: 24px;">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th style="color: var(--openclaw-color);">OpenClaw</th>
+                  <th style="color: var(--nemoclaw-color);">NemoClaw</th>
+                  <th style="color: var(--gobot-color);">GoBot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Setup Time</td>
+                  <td>15-30 min</td>
+                  <td>30-60 min (if it works)</td>
+                  <td style="color: var(--success);"><strong>~10 min</strong> + personalization</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">OS Support</td>
+                  <td>Any</td>
+                  <td style="color: var(--warning);">Ubuntu only</td>
+                  <td style="color: var(--success);">Any OS + VPS</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Maintenance</td>
+                  <td style="color: var(--warning);">High (weekly patches)</td>
+                  <td style="color: var(--text-muted);">Unknown (alpha)</td>
+                  <td style="color: var(--success);">Low (tested updates)</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Documentation</td>
+                  <td>Community-driven</td>
+                  <td>Sparse</td>
+                  <td style="color: var(--success);">Course + community</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td class="label-col">Support</td>
+                  <td>GitHub / Discord</td>
+                  <td>GitHub issues</td>
+                  <td style="color: var(--success);"><strong>Community + weekly calls + DMs</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 19: BOTTOM LINE ===== -->
+      <section>
+        <div class="slide">
+          <div class="header">
+            <div class="header__logo"><i data-lucide="activity" style="width:16px;height:16px;color:var(--accent)"></i> Autonomee</div>
+            <span class="badge">11 // Verdict</span>
+          </div>
+          <div class="content">
+            <h2>The Bottom Line</h2>
+            <div style="margin: 16px 0 24px; padding: 16px; border-left: 3px solid var(--accent); background: var(--accent-glow);">
+              <p style="font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; color: var(--text-primary); margin: 0;">
+                "OpenClaw proved the market exists. NemoClaw proves enterprise needs security.<br>GoBot proves you don't have to choose between power and safety."
+              </p>
+            </div>
+            <table class="comp-table">
+              <thead>
+                <tr>
+                  <th>If you want...</th>
+                  <th>Use...</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="fragment fade-up">
+                  <td>Maximum flexibility, any LLM, huge plugin ecosystem</td>
+                  <td style="color: var(--openclaw-color);"><strong>OpenClaw</strong> (harden it yourself)</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td>OpenClaw + enterprise security on Linux</td>
+                  <td style="color: var(--nemoclaw-color);"><strong>NemoClaw</strong> (wait for it to mature)</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td>The cheapest possible inference</td>
+                  <td style="color: var(--nemoclaw-color);"><strong>NemoClaw + Nemotron</strong> (10-15x cheaper)</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td>Best quality per dollar, predictable cost</td>
+                  <td style="color: var(--gobot-color);"><strong>GoBot hybrid</strong> (Opus when it matters)</td>
+                </tr>
+                <tr class="fragment fade-up">
+                  <td>An AI that just works -- secure, 24/7, set and forget</td>
+                  <td style="color: var(--gobot-color);"><strong>GoBot on Claude Code</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SLIDE 20: CTA ===== -->
+      <section>
+        <div class="slide slide--center slide--section">
+          <p class="kicker" style="justify-content: center;">Build Your AI Second Brain</p>
+          <h1>Join <span class="accent-text">Autonomee</span></h1>
+          <p class="lead" style="margin: 0 auto 32px; text-align: center;">
+            366+ professionals building together.<br>
+            Weekly calls. 25+ features. Growing every week.
+          </p>
+          <div class="contact-grid" style="width: 100%; max-width: 700px;">
+            <div class="contact-item">
+              <div class="contact-item__label">Website</div>
+              <div class="contact-item__value">autonomee.ai</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item__label">Community</div>
+              <div class="contact-item__value">skool.com/autonomee</div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item__label">YouTube</div>
+              <div class="contact-item__value">@GodaGo</div>
+            </div>
+          </div>
+          <div style="margin-top: 32px;">
+            <span class="badge">$97/mo</span>
+            <span style="color: var(--text-muted); margin: 0 12px;">|</span>
+            <span class="badge badge--success">30-Day Guarantee</span>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Reveal.js Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/plugin/highlight/highlight.js"></script>
+
+  <script>
+    Reveal.initialize({
+      hash: true,
+      slideNumber: true,
+      controls: true,
+      controlsLayout: 'bottom-right',
+      controlsBackArrows: 'faded',
+      progress: true,
+      center: false,
+      transition: 'slide',
+      backgroundTransition: 'fade',
+      width: 1280,
+      height: 720,
+      margin: 0,
+      minScale: 0.2,
+      maxScale: 2,
+      autoAnimate: true,
+      autoAnimateDuration: 0.7,
+      plugins: [RevealHighlight]
+    });
+
+    // Initialize Lucide icons
+    lucide.createIcons();
+  </script>
+</body>
+</html>
